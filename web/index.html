@@ -48,6 +48,16 @@ button:disabled{opacity:.35;cursor:default}
 .h{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-shrink:0}
 .h h2{font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
 .h .tag{margin-left:auto;font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+/* Left column sharing. The transcript is the primary evidence, so it keeps a
+   floor and takes any spare height. The records list and the live-recording
+   panel shrink and scroll inside themselves rather than squeezing the
+   transcript or pushing the column past the bottom of the window. */
+.tx-card{flex:1.4 1 0;min-height:170px}
+/* overflow-anchor:none — otherwise the browser keeps the drop zone pinned
+   while scanned documents are added above it, scrolling them out of view. */
+.doc-records{flex:0 1 auto;overflow-y:auto;overflow-anchor:none}
+.doc-records>*{flex-shrink:0}
+.live-card{flex:0 1 auto;min-height:92px}
 
 /* ---------- transcript ---------- */
 .utt{padding:9px 0;border-bottom:1px solid var(--grid);opacity:0;animation:fade .35s ease forwards}
@@ -228,11 +238,11 @@ button:disabled{opacity:.35;cursor:default}
   <div class="cols">
     <!-- LEFT: capture -->
     <div class="col">
-      <div class="card scroll" style="flex:1.4">
+      <div class="card scroll tx-card">
         <div class="h"><h2>Consultation</h2><span class="tag" id="mode">idle</span></div>
         <div id="tx"><div class="empty">Waiting for consultation to begin.</div></div>
       </div>
-      <div id="doc-drop" class="card doc-records" style="flex:0 0 auto">
+      <div id="doc-drop" class="card doc-records">
         <div class="h"><h2>Patient-supplied records</h2><span class="tag" id="docn">0 scanned</span></div>
         <div id="docs"><div class="empty">No documents scanned.</div></div>
         <div class="doc-picker">
@@ -252,7 +262,7 @@ button:disabled{opacity:.35;cursor:default}
           <button type="button" class="primary" id="dnote-commit" disabled>Commit impression</button>
         </div>
       </div>
-      <div class="card" style="flex:0 0 auto">
+      <div class="card scroll live-card">
         <div class="h"><h2>Live recording <span style="font-weight:400;text-transform:none;letter-spacing:0">(test input)</span></h2><span class="tag" id="live-status">idle</span></div>
         <div style="display:flex;flex-direction:column;gap:9px">
           <div style="display:flex;align-items:center;gap:10px">
